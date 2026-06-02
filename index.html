@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talk Extravaganza 2026 Schedule</title>
+    <style id="event-styles">
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        main {
+            padding: 20px;
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        #search-section {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        #category-search {
+            padding: 10px;
+            width: 80%;
+            max-width: 400px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        h2 {
+            color: #0056b3;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .talk-entry {
+            background-color: #e9ecef;
+            border: 1px solid #dee2e6;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .talk-entry.hidden {
+            display: none;
+        }
+        .talk-entry h3 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+        .talk-entry p {
+            margin: 5px 0;
+        }
+        .talk-entry .speakers {
+            font-style: italic;
+            color: #666;
+        }
+        .talk-entry .category {
+            font-weight: bold;
+            color: #28a745;
+        }
+        .talk-entry .time {
+            font-weight: bold;
+            color: #6f42c1;
+        }
+        .break-entry {
+            background-color: #ffc107;
+            color: #333;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #333;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talk Extravaganza 2026</h1>
+        <p>Date: June 2, 2026</p>
+    </header>
+
+    <main>
+        <section id="search-section">
+            <input type="text" id="category-search" placeholder="Search by category...">
+        </section>
+
+        <section id="schedule">
+            <h2>Event Schedule</h2>
+            <div id="schedule-container">
+                <!-- Schedule will be dynamically loaded here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tech Talk Extravaganza</p>
+    </footer>
+
+    <script id="event-data">
+        const eventData = {
+            eventName: "Tech Talk Extravaganza 2026",
+            startDate: "June 2, 2026",
+            startTime: "10:00 AM",
+            talkDuration: 60, // minutes
+            transitionDuration: 10, // minutes
+            lunchBreakDuration: 60, // minutes
+            talks: [
+                {
+                    title: "The Future of WebAssembly",
+                    speakers: ["Alice Wonderland"],
+                    category: ["Web", "Performance", "Compilation"],
+                    description: "Explore the exciting advancements and future possibilities of WebAssembly in modern web development."
+                },
+                {
+                    title: "Demystifying Microservices with Node.js",
+                    speakers: ["Bob The Builder", "Charlie Chaplin"],
+                    category: ["Backend", "Node.js", "Architecture"],
+                    description: "A practical guide to building and scaling microservices using Node.js, covering common patterns and pitfalls."
+                },
+                {
+                    title: "CSS-in-JS: Styling in the Component Era",
+                    speakers: ["Diana Prince"],
+                    category: ["Frontend", "CSS", "React"],
+                    description: "Understand the benefits and trade-offs of using CSS-in-JS solutions for component-based styling."
+                },
+                {
+                    title: "Securing Your APIs: Best Practices",
+                    speakers: ["Eve Harrington"],
+                    category: ["Security", "API", "Backend"],
+                    description: "Learn essential strategies and best practices for securing your RESTful and GraphQL APIs from common threats."
+                },
+                {
+                    title: "State Management in Modern Frontend Frameworks",
+                    speakers: ["Frankenstein"],
+                    category: ["Frontend", "React", "Vue", "Angular"],
+                    description: "A comparative look at various state management solutions across popular frontend frameworks."
+                },
+                {
+                    title: "Machine Learning for JavaScript Developers",
+                    speakers: ["Grace Hopper"],
+                    category: ["Machine Learning", "JavaScript", "AI"],
+                    description: "An introduction to integrating machine learning capabilities into your JavaScript applications."
+                }
+            ]
+        };
+    </script>
+    <script id="event-scripts">
+        document.addEventListener('DOMContentLoaded', () => {
+            const scheduleContainer = document.getElementById('schedule-container');
+            const categorySearchInput = document.getElementById('category-search');
+
+            let currentHour = parseInt(eventData.startTime.split(':')[0]);
+            let currentMinute = parseInt(eventData.startTime.split(':')[1].replace('AM', '').replace('PM', ''));
+            const isPM = eventData.startTime.includes('PM');
+            if (isPM && currentHour !== 12) {
+                currentHour += 12;
+            } else if (!isPM && currentHour === 12) {
+                currentHour = 0; // Midnight case for 12:XX AM
+            }
+
+
+            function formatTime(hour, minute) {
+                const period = hour >= 12 ? 'PM' : 'AM';
+                let formattedHour = hour % 12;
+                formattedHour = formattedHour === 0 ? 12 : formattedHour; // Convert 0 to 12 for 12 AM/PM
+                const formattedMinute = minute < 10 ? '0' + minute : minute;
+                return `${formattedHour}:${formattedMinute} ${period}`;
+            }
+
+            function addMinutes(hour, minute, minutesToAdd) {
+                minute += minutesToAdd;
+                hour += Math.floor(minute / 60);
+                minute %= 60;
+                return { hour, minute };
+            }
+
+            let talkIndex = 0;
+            const elements = []; // Store elements to filter later
+
+            function renderSchedule() {
+                scheduleContainer.innerHTML = ''; // Clear existing schedule
+                talkIndex = 0; // Reset talk index for re-rendering
+                currentHour = parseInt(eventData.startTime.split(':')[0]);
+                currentMinute = parseInt(eventData.startTime.split(':')[1].replace('AM', '').replace('PM', ''));
+                const isPMStart = eventData.startTime.includes('PM');
+                if (isPMStart && currentHour !== 12) {
+                    currentHour += 12;
+                } else if (!isPMStart && currentHour === 12) {
+                    currentHour = 0; // Midnight case for 12:XX AM
+                }
+
+                eventData.talks.forEach((talk, i) => {
+                    const startTalkTime = formatTime(currentHour, currentMinute);
+                    let endTalkTimeObj = addMinutes(currentHour, currentMinute, eventData.talkDuration);
+                    let endTalkTime = formatTime(endTalkTimeObj.hour, endTalkTimeObj.minute);
+
+                    const talkElement = document.createElement('div');
+                    talkElement.classList.add('talk-entry');
+                    talkElement.dataset.categories = talk.category.map(c => c.toLowerCase()).join(' ');
+
+                    talkElement.innerHTML = `
+                        <p class="time">${startTalkTime} - ${endTalkTime}</p>
+                        <h3>${talk.title}</h3>
+                        <p class="speakers">Speaker(s): ${talk.speakers.join(', ')}</p>
+                        <p class="category">Categories: ${talk.category.join(', ')}</p>
+                        <p>${talk.description}</p>
+                    `;
+                    scheduleContainer.appendChild(talkElement);
+                    elements.push(talkElement);
+
+                    currentHour = endTalkTimeObj.hour;
+                    currentMinute = endTalkTimeObj.minute;
+
+                    // Add transition after each talk except the last one
+                    if (i < eventData.talks.length - 1) {
+                        let transitionEndTimeObj = addMinutes(currentHour, currentMinute, eventData.transitionDuration);
+                        const transitionElement = document.createElement('div');
+                        transitionElement.classList.add('break-entry');
+                        transitionElement.textContent = `Transition (${formatTime(currentHour, currentMinute)} - ${formatTime(transitionEndTimeObj.hour, transitionEndTimeObj.minute)})`;
+                        scheduleContainer.appendChild(transitionElement);
+                        elements.push(transitionElement);
+                        currentHour = transitionEndTimeObj.hour;
+                        currentMinute = transitionEndTimeObj.minute;
+                    }
+                    
+                    // Add lunch break after 3rd talk
+                    if (i === 2) { // After the third talk
+                        let lunchStart = formatTime(currentHour, currentMinute);
+                        let lunchEndObj = addMinutes(currentHour, currentMinute, eventData.lunchBreakDuration);
+                        let lunchEnd = formatTime(lunchEndObj.hour, lunchEndObj.minute);
+                        
+                        const lunchBreakElement = document.createElement('div');
+                        lunchBreakElement.classList.add('break-entry');
+                        lunchBreakElement.textContent = `Lunch Break (${lunchStart} - ${lunchEnd})`;
+                        scheduleContainer.appendChild(lunchBreakElement);
+                        elements.push(lunchBreakElement);
+                        currentHour = lunchEndObj.hour;
+                        currentMinute = lunchEndObj.minute;
+
+                        let transitionAfterLunchEndTimeObj = addMinutes(currentHour, currentMinute, eventData.transitionDuration);
+                        const transitionAfterLunchElement = document.createElement('div');
+                        transitionAfterLunchElement.classList.add('break-entry');
+                        transitionAfterLunchElement.textContent = `Transition (${formatTime(currentHour, currentMinute)} - ${formatTime(transitionAfterLunchEndTimeObj.hour, transitionAfterLunchEndTimeObj.minute)})`;
+                        scheduleContainer.appendChild(transitionAfterLunchElement);
+                        elements.push(transitionAfterLunchElement);
+                        currentHour = transitionAfterLunchEndTimeObj.hour;
+                        currentMinute = transitionAfterLunchEndTimeObj.minute;
+                    }
+                });
+            }
+
+            function filterTalks() {
+                const searchValue = categorySearchInput.value.toLowerCase();
+                elements.forEach(element => {
+                    if (element.classList.contains('talk-entry')) {
+                        const categories = element.dataset.categories;
+                        if (searchValue === '' || categories.includes(searchValue)) {
+                            element.classList.remove('hidden');
+                        } else {
+                            element.classList.add('hidden');
+                        }
+                    }
+                });
+            }
+
+            categorySearchInput.addEventListener('input', filterTalks);
+
+            renderSchedule();
+        });
+    </script>
+</body>
+</html>
